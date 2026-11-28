@@ -431,3 +431,32 @@ Next: dedicated capped credential, supervisor/data-handling approval
 (including metadata-only provider inputs), independent fixture review,
 then final prospective runtime/source/fixture binding. No live agent
 trials authorized by this note.
+
+
+## 15. Request-budget guard and environment separation (28 November 2026)
+
+New guard and provider-metering tests: 29 passed. Broader selected suite:
+308 passed, 1 failed, 87 deselected. Failure was the historical October
+exact pip-freeze comparison in test_phase8_runtime_v03.py, run in the
+combined GPU qualification environment. Do not report 309/309. Researcher
+subsequently verified historical lock SHA, all four required core package
+versions, current qualification inventory SHA
+500958915a8373cba64dfd446625b22bb1ab02bd1e58cb0cb34489b9cedb3911
+(exact match to v0.2 packet), pip check clean, and all 22 frozen method
+files unchanged. No matching historical installation located in the
+searched phase8 environments. Historical exact replay remains unverified.
+
+Added separate current-environment audit (43111cc), which verifies the
+prior packet and current package names/versions and Python version. It
+runs historical non-environment invariants with an explicitly mocked
+historical freeze probe; this is NOT a replay of the historical environment.
+Retain original historical test and lock intact. Run qualification tests
+with explicit exclusion of that single incompatible environment test and
+report exclusion alongside its previous failure.
+
+Prospective HTTP request guard allows C3/C8 2 and C4 3 actual attempts,
+24 KiB serialized request limit, 2048 output tokens and no image message
+parts or web-search features. Proposed reserve USD .07/trial; not an
+exact tokenizer/provider-price bound. External USD 8 non-resetting
+credential verification and independent reviewer/provider authorization
+still pending. No trusted pins or live trials.
