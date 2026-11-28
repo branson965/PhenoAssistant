@@ -263,10 +263,8 @@ async def run_next(runtime, fixture):
                 except Exception as exc:
                     trace["client_close_error_type"] = type(exc).__name__
                     failure = failure or "TRANSPORT_ERROR"
-        trace["elapsed_seconds"] = time.monotonic() - start
-        trace["failure_code"] = failure
-        trace_path = directory / "trace.json"
-        write_new(trace_path, trace)
+        # Reconcile the observed reserve even if mediation failed before its
+        # callback. Preserve a consistent terminal/trace failure code.
         try:
             summary = summarize_trial_metering(receipts, trial_id=ident, model=matrix["model"])
             if parse_money(summary["provider_cost_usd"]) > reserve:
@@ -274,6 +272,16 @@ async def run_next(runtime, fixture):
                 if not stop.exists():
                     write_new(stop, {"trial_id": ident, "reason": "REVIEWED_TRIAL_RESERVE_EXCEEDED"})
                 failure = failure or "POLICY_ERROR"
+        except Exception:
+            # Missing/invalid receipts are handled by the existing terminal
+            # reconciliation path, which blocks subsequent trials.
+            pass
+        trace["elapsed_seconds"] = time.monotonic() - start
+        trace["failure_code"] = failure
+        trace_path = directory / "trace.json"
+        write_new(trace_path, trace)
+        try:
+            summary = summarize_trial_metering(receipts, trial_id=ident, model=matrix["model"])
             terminal = event_template(trial, model=matrix["model"], kind="FAILED" if failure else "SUCCEEDED")
             terminal.update(usage=summary["usage"],
                             provider_cost_usd=summary["provider_cost_usd"],
