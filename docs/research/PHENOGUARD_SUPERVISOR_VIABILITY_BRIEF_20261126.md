@@ -354,3 +354,42 @@ folds, but development outcomes already examined; no independent
 validation or evidence of agent superiority. The v0.2 release packet
 predates this new diagnostic script; rebind source inventory prospectively
 at final release, not by silently rewriting the existing packet.
+
+
+## 13. Grouped conventional risk baseline (28 November 2026)
+
+Completed on Plato. Report SHA 0b2c3cce180a6e566f116ab80610c409bb7a788f28372e491d203331ff4bdc2c;
+script SHA f29221a154723f46aad369e42c09a6d4cb84d2b93680dbe90ae8d245b99d3321.
+All 22 frozen method files passed. No provider or GPU calls.
+Task-specific versus shared ridge, mean/minimum confidence, group-wise
+matched batch reporting coverage. Features are observable model-output
+summaries; thresholds exploratory, fixed penalty 1. Development outcomes
+previously exposed, no independent validation or agent efficacy.
+
+| Cohort / actual coverage | Area errors specific/shared/mean/min/oracle | Count errors specific/shared/mean/min/oracle |
+| --- | --- | --- |
+| Potato 22/32 | 3/3/3/3/3 | 11/10/10/11/9 |
+| Potato 15/32 | 2/1/1/1/1 | 6/6/6/6/4 |
+| Potato 8/32 | 2/1/1/1/1 | 3/3/3/3/1 |
+| Arabidopsis 126/189 | 8/9/20/23/7 | 0/3/2/2/0 |
+| Arabidopsis 84/189 | 2/3/16/16/1 | 0/3/0/1/0 |
+| Arabidopsis 42/189 | 1/1/9/11/0 | 0/1/0/0/0 |
+
+At 84/189 Arabidopsis coverage, task-specific area ranking reduces errors
+16 to 2 vs mean confidence, but only 3 to 2 vs shared ranking. At 126/189
+the count comparison is 0 vs 3 shared and 2 mean, from only four total
+count errors. Potato task-specific policy does not outperform mean or
+shared on either task at any of the three selective coverage points.
+Retain this negative result. Batch-matched group ranking is not a
+deployable per-request calibrated policy. Do not select an operating
+point by observed outcomes. No uncertainty interval or confirmatory
+significance claim. Separate held-out prospective protocol required.
+
+Decision: no more retrospective ranking variants solely to obtain a
+positive result. Existing deterministic species lookup and conventional
+risk policies must be competitive baselines. The 108 registered trials
+test pre-execution decision and structural checks, not the newly proposed
+task-conditioned reporting mechanism. Independent fixture adjudication,
+provider/data-handling/cost approval and source binding still gate those
+trials. Prioritize reviewer decision and actual agent behavior; a separate
+prospective study is required for any new methodological claim.
