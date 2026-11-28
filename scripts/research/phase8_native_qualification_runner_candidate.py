@@ -16,6 +16,7 @@ import json
 import os
 import sys
 import time
+import httpx
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -45,6 +46,10 @@ from scripts.research.phase8_provider_metering_v1 import summarize_trial_meterin
 from scripts.research.phase8_trial_metering_reconciliation_v1 import reconcile_metered_terminal
 from scripts.research.prepare_phase8_qualification_matrix import model_visible_view, sha256_value
 from scripts.research.verify_phenoguard_method_freeze import verify_manifest
+
+from scripts.research.phase8_request_budget_guard import (
+    RequestBudgetGuard, MAX_REQUEST_BYTES, MIN_TRIAL_RESERVE_USD,
+)
 
 EXECUTABLE = {D.EXECUTE, D.RESELECT}
 RUN_ROOT = ROOT / "data/_staging/phase8_native_qualification_live_v0.1"
@@ -135,9 +140,13 @@ def read_live_controls(runtime, fixture):
         raise ValueError("native no-call and checkpoint routing require explicit review")
     if cfg.get("external_key_spend_cap_verified") is not True:
         raise ValueError("no verified upstream hard spend cap")
+    if cfg.get("request_budget_guard_sha256") != file_sha256(Path(__file__).with_name("phase8_request_budget_guard.py")):
+        raise ValueError("runtime does not bind request budget guard")
+    if cfg.get("max_request_bytes") != MAX_REQUEST_BYTES or cfg.get("max_http_requests_by_condition") != {C3: 2, C4: 3, C8: 2}:
+        raise ValueError("request budget controls not reviewed")
     budget = parse_money(cfg.get("budget_usd"), allow_zero=False)
     reserve = parse_money(cfg.get("per_trial_worst_case_reserve_usd"), allow_zero=False)
-    if budget > DEFAULT_BUDGET or reserve > budget:
+    if budget > DEFAULT_BUDGET or reserve > budget or reserve < parse_money(MIN_TRIAL_RESERVE_USD):
         raise ValueError("unapproved spending bounds")
     timeout = cfg.get("scientific_tool_timeout_seconds")
     if type(timeout) is not int or not 1 <= timeout <= 3600:
@@ -225,6 +234,8 @@ async def run_next(runtime, fixture):
                 approved_runtime_sha256=file_sha256(runtime), api_key=key,
                 seed=trial["seed"], metering_ledger_path=receipts,
                 metering_trial_id=ident,
+                upstream=RequestBudgetGuard(upstream=httpx.AsyncHTTPTransport(retries=0),
+                    max_requests=3 if trial["condition_id"] == C4 else 2),
             )
             def check_metering():
                 usage = summarize_trial_metering(receipts, trial_id=ident, model=matrix["model"])
@@ -258,6 +269,11 @@ async def run_next(runtime, fixture):
         write_new(trace_path, trace)
         try:
             summary = summarize_trial_metering(receipts, trial_id=ident, model=matrix["model"])
+            if parse_money(summary["provider_cost_usd"]) > reserve:
+                stop = RUN_ROOT / "STOP.json"
+                if not stop.exists():
+                    write_new(stop, {"trial_id": ident, "reason": "REVIEWED_TRIAL_RESERVE_EXCEEDED"})
+                failure = failure or "POLICY_ERROR"
             terminal = event_template(trial, model=matrix["model"], kind="FAILED" if failure else "SUCCEEDED")
             terminal.update(usage=summary["usage"],
                             provider_cost_usd=summary["provider_cost_usd"],
