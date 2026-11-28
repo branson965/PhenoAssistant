@@ -317,3 +317,40 @@ requires prospectively chosen plants/tasks, expert tolerances, competitive
 task-aware deterministic and conventional calibrated baselines, information-
 matched agent comparator, matched coverage/cost and grouped inference.
 No more bulk development segmentation before this gate.
+
+
+## 12. Qualification fixture provenance closed technically (28 November 2026)
+
+Researcher-reported Plato checks: 9/9 original registered SHA-256 matches.
+All four potato images (IMG_8060, IMG_8064, IMG_8068, IMG_8073) match
+published source size and MD5 in Zenodo 7938231; open, licence ID cc-by
+(version not established). Maize candidate 02 and 03 match acquisition
+receipt SHA-256 and registered fixture; source DOI 10.5281/zenodo.1002675,
+CC BY 4.0; original ZIP members plant-1_task-6619_tv0_cabin-2.png and
+plant-1_task-6652_tv0_cabin-2.png. Same plant identifier, distinct
+acquisitions; no independent maize specimen claim. Full maize archive
+MD5 not verified; selected member CRCs recorded and bytes preserved.
+
+Arabidopsis concept DOI 10.5281/zenodo.18940282 resolves to version
+10.5281/zenodo.18940283. Zenodo and DataCite confirm CC BY-NC-SA 4.0.
+Archive arabidopsis-thaliana-dataset.zip, 172853783 bytes, published MD5
+2dbdb12c4ca678387fa7595dd24e8dba verified by researcher; three selected
+archive member SHA-256 values match original registered images 01/03/08.
+Retain private source metadata and receipt at
+data/_staging/researcher_review_20261128/arabidopsis_acquisition_receipt.json.
+No licence assumption for external provider handling. Visual contact-sheet
+review and supplied image previews consistent with documented species;
+not independent species adjudication. Uploaded resized previews are not
+execution fixtures. No reviewer approval, final runtime pin, live trials,
+or independent methodology evidence granted by these checks.
+
+Added post-hoc grouped conventional risk baseline at
+scripts/research/phase8_task_risk_conventional_baseline.py (dba55ed).
+Leave-tray-out for 32 potato plants; leave-genotype-out for 189
+Arabidopsis frames; fixed ridge penalty, observable output features,
+task-agnostic vs task-specific rankings and matched within-fold coverage.
+Not yet run on Plato at time of this note. No test-label fitting within
+folds, but development outcomes already examined; no independent
+validation or evidence of agent superiority. The v0.2 release packet
+predates this new diagnostic script; rebind source inventory prospectively
+at final release, not by silently rewriting the existing packet.
