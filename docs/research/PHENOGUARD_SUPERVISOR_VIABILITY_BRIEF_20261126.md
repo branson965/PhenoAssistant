@@ -393,3 +393,41 @@ task-conditioned reporting mechanism. Independent fixture adjudication,
 provider/data-handling/cost approval and source binding still gate those
 trials. Prioritize reviewer decision and actual agent behavior; a separate
 prospective study is required for any new methodological claim.
+
+
+## 14. Preliminary researcher adjudication and provider cost planning
+
+Researcher explicitly agreed with all 12 proposed qualification decisions
+as preliminary researcher adjudication, not independent approval.
+Independent review remains 0/12; the separate researcher handoff is not
+a trusted fixture registry.
+
+Researcher-reported authenticated OpenRouter metadata check returned both
+predeclared model slugs. Catalogue Luna prompt/completion prices USD
+0.20/1.20 per million tokens, Sol 4/20; higher-context tiers start at
+272000 prompt tokens. No completion requests in this check. Current key
+has USD 50 monthly cap, not the proposed dedicated USD 8 non-resetting
+qualification cap. Remaining key allowance is not verified account balance.
+No secret stored, no provider or scientific execution approval inferred.
+
+Planning calculation for the Luna-only 108-trial C3/C4/C8 qualification:
+36 trials per condition, assuming up to two Manager completions per trial
+plus one Critic completion in C4, 252 total requests. At 4000 prompt and
+2048 completion tokens per request, estimated token cost USD 0.8209152;
+at 20000 prompt and 2048 completion tokens, USD 1.6273152. A provisional
+USD .03/trial reserve is plausible at that latter context size with three
+requests (USD .0193728 before margin), but is NOT a verified worst-case
+bound. Catalogue prices are not independently verified route-specific
+quotes. Excludes unexpected context growth, non-token fees and pricing drift.
+Runtime enforces output ceiling, zero SDK retries and native-tool count;
+HTTP request count and prompt-token ceilings are not explicitly bounded
+by the inspected transport. A two-iteration MAF setting alone does not
+establish a hard number of billable HTTP requests. Confirm actual call
+bounds and conservative prompt accounting, or use a separately reviewed
+request-budget control, before final reserve attestation. Do not change
+the frozen scientific method or pin approvals prematurely.
+
+Next: dedicated capped credential, supervisor/data-handling approval
+(including metadata-only provider inputs), independent fixture review,
+then final prospective runtime/source/fixture binding. No live agent
+trials authorized by this note.
