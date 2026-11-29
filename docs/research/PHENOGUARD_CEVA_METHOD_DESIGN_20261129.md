@@ -353,3 +353,46 @@ development feasibility survives, stop that candidate and select a
 different method before untouched evaluation. IJCAI submission remains
 mandatory; method success must not be asserted in advance. No changes to
 frozen labels, trust pins, or qualification approvals.
+
+
+## Failure diagnosis and bounded follow-up
+
+Researcher-reported schedule reconstruction receipt SHA256
+959cb849160354ef35da2134091cd43eb431a5f3991d22c3c3475d7b276fe1d2.
+Shrunk area/count residual correlations .0068459, .1718934, -.0751765.
+All folds: at budget 24 audit-only uses 4 area and 16 count audit
+cells; pilot variants use 12 targeted count, 4 random count, 4 random
+area. At budget 36 audit-only uses 7 area and 21 count, pilot variants
+3 targeted area and 17 targeted count plus 4 random area and 4 random
+count. At 48 analogous totals 13 area and 21 count, with pilot variants
+9 targeted area and 17 targeted count plus 4 each audit. Count is a
+census at 36 and 48, hence larger-budget gap is area estimation. Weak
+cross-target correlation and fixed audit design are plausible causes;
+no causal attribution without intervention.
+
+Follow-up script c83e712 (ceva_adaptive_transfer_v02.py): one bounded
+development estimation feasibility cycle on same 63 exposed middle
+frames. Prespecified group residual covariance estimated using training
+only out-of-genotype residuals, shrunk ICC, no cross-target covariance.
+Exact integer DP optimizes common audit variance surrogate. At each step
+compare best immediate pilot acquisition followed by optimized audit
+with stop-and-audit at remaining budget. Stop unless expected improvement
+positive. Real queried residuals condition proxy; adaptive variant
+additionally applies fixed clipped innovation-based covariance scaling
+within genotype/measurement. Compare original audit-only (same seed,
+expected numerical replay), group audit-only, audit-aware independent,
+group nominal and group adaptive. Same costs, budgets, estimator and
+test folds as v0.1; same random audit priorities across policies and
+original experiment; priorities not used by acquisition. No test claims
+or held-out references opened. Test DP versus original exhaustive solver.
+128 repeats, 5760 planned evaluations. This is a partial mechanistic
+screen for whether within-group transfer and adaptive resource allocation
+have enough value to justify full claim-utility rollouts, not a test of
+claim-resolution, exact confidence coverage, or an established novel
+algorithm. If group adaptive selects no pilot, record collapse; no
+repeated sweeps to force improvement. If no credible gain over optimized
+audit-only, stop this acquisition candidate pending a distinct idea.
+If gains occur, assess per-fold/per-target/cost consistency and nearest
+adaptive design equivalence before approving a new protocol. Independent
+review, training overlap, interval utility and actual agent evaluations
+remain unresolved. Original qualification gates unchanged.
