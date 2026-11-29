@@ -297,3 +297,59 @@ obtain a positive result. Await terminal report before deciding next
 development experiment. Original freeze verified 22 files, aggregate
 25a6865458f29d5a91000de0cbca3dea8c1773cca8701af5f50f155205a6a294.
 Independent review and all registered live-agent approvals remain open.
+
+
+## Development tournament outcome and decision gate (29 November 2026)
+
+Researcher-reported Slurm 65460 COMPLETED 0:0 on pietro, elapsed 46s,
+no stderr, all three grouped folds complete. Report SHA256
+1a0b3d72f05d1efc73beabe0568560c1ad5ff4f6ac04f9fc0c102227dbe72be1.
+6,912 policy evaluations, NOT independent specimens. No GPU or provider
+calls. 63 already exposed middle-frame plants; 253 candidate test plants
+not accessed by this experiment.
+
+| Policy | Budget 24 | Budget 36 | Budget 48 |
+| --- | ---: | ---: | ---: |
+| audit_only_optimized | .0527115682 | .0134580681 | .0077290698 |
+| random_pilot | .1468830975 | .1048229980 | .0745767926 |
+| residual_risk_pilot | .0951737545 | .0175829662 | .0109785667 |
+| claim_variance_independent | .0690418689 | .0174084937 | .0117478129 |
+| claim_variance_joint | .0690418689 | .0176210693 | .0117720498 |
+| robust_joint_variance | .0690418689 | .0174084937 | .0118060870 |
+
+Metric equal-fold normalized RMSE; smaller better. Audit-only wins at
+all ceilings; actual mean costs 24,35,47 for audit-only, independent,
+joint and robust. Robust relative excess RMSE approximately 31.0%,
+29.4%,52.7%. No claim of statistical significance. Random cost 24,36,
+47.9921875. Residual-risk cost 24,35,47. Joint offers no observed
+advantage against independent; robust ties independent at two budgets
+and is worse at third. Do not hide negative outcomes or report only
+comparisons to random. This is a negative variance-surrogate screen,
+not a test of the full claim-utility rollout candidate.
+
+Code inspection: pilot variants reserve exactly 2 audit cells per
+stratum/measurement while optimized audit-only jointly chooses audit
+sizes. This is a structural budget allocation disadvantage to diagnose,
+not evidence of a bug or cause of loss. Schedules use predicted variances,
+not observed pilot values: proxy updates occur after all pilot actions
+are selected. Thus the screen does not test outcome-adaptive acquisition.
+Both joint and independent use the same post-pilot covariance proxy
+conditioning, so comparison isolates acquisition scoring, not entire
+cross-target mechanism. Robust scenario set includes zero covariance
+and can collapse to independence. Additive costs give no joint discount.
+No novel guarantee from the shared elementary estimator. Current
+interval utility/coverage gate remains failed.
+
+Next: a single read-only diagnostic of saved per-fold/per-target errors,
+reconstruction of fixed action schedules and reserve allocations using
+identical original code/config; do not query new truth, tune, or execute
+new policy variants during this diagnostic. Then decide whether one
+substantive development-only full claim-conditioned candidate is justified,
+with audit budget jointly optimized and equally available to comparators,
+real outcome-adaptive updates, predeclared heterogeneous claim targets
+and valid uncertainty evaluation. Strong conventional decision-aware
+allocation remains a necessary comparator. If no distinct mechanism or
+development feasibility survives, stop that candidate and select a
+different method before untouched evaluation. IJCAI submission remains
+mandatory; method success must not be asserted in advance. No changes to
+frozen labels, trust pins, or qualification approvals.
