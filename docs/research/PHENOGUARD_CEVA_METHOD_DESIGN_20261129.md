@@ -1,0 +1,204 @@
+# CEVA: claim-conditioned evidence value with independent audit
+Date: 2026-11-29. Candidate design v0.1, NOT frozen protocol, novelty established,
+approval, or performance evidence. Separate from the 22-file Phase 7 freeze
+and the registered 108 Phase 8 qualification trials. IJCAI submission remains
+the objective; a method win is a hypothesis, not a condition on submission.
+
+## Nearest-work screen (primary links)
+
+- PPI (Angelopoulos et al., Science 2023): https://www.stat.ubc.ca/~john/papers/AngelopoulosScience2023.pdf
+  Predict-then-correct is established, not a contribution.
+- Active Statistical Inference (ICML 2024): https://proceedings.mlr.press/v235/zrnic24a.html
+  Select reference observations with predictive error information. Implement
+  uncertainty-based sampling and validate against a published setting.
+- Robust Sampling for Active Statistical Inference (NeurIPS 2025):
+  https://proceedings.nips.cc/paper_files/paper/2025/hash/6389470564214983604d1ac81631c2c5-Abstract-Conference.html
+  Robust hedging between uniform and active sampling is established.
+- Active Multiple-Prediction-Powered Inference (2026 preprint):
+  https://arxiv.org/abs/2605.08429 ; MultiPPI https://arxiv.org/abs/2603.27414
+  Joint predictor/label cost allocation and correlation structures already
+  studied. Different action type is not proof of novelty.
+- Pro-Active Inference (2026 preprint): https://arxiv.org/abs/2610.34681
+  Adaptive prediction updates from queried labels plus valid inference are
+  already studied. Do not claim priority for adaptation and correction.
+- Multivariate multi-objective stratified sampling:
+  https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0167705
+  Minimax multi-target allocation predates this project.
+- Acquisition Conditioned Oracle (ICML 2024):
+  https://proceedings.mlr.press/v235/valancius24a.html
+  Learned non-greedy acquisition is established.
+- Goal-driven Bayesian optimal experimental design (2026 preprint):
+  https://arxiv.org/abs/2605.26093 ; targeted active learning for Bayesian
+  decisions: https://researchportal.helsinki.fi/en/publications/targeted-active-learning-for-bayesian-decision-making/
+  Decision utility and robust goal-aware acquisition are established.
+- Multiparameter optimal two-phase designs (2026):
+  https://onlinelibrary.wiley.com/doi/10.1002/sim.70786
+  Multiple targets and adaptive survey designs are not new in themselves.
+
+This is a source-level screening of abstracts/descriptions, not a comprehensive
+full-text priority audit. Before Phase 2 closes, read nearest methods' actual
+objectives, assumptions and code, and record direct equivalence or distinctions.
+Do not describe an adapted baseline as faithful reproduction unless checked.
+
+## Scope and testable candidate
+
+Finite cohort of identified plants, repeated observations grouped by plant.
+Two initial measurable targets: projected pixel fraction and visible annotated
+instance count. At most one predeclared endpoint or paired endpoint change per
+plant for each primary analysis. No physical area, biomass, causal effect or
+superpopulation claims without requisite evidence. Claim k is a fixed linear
+contrast theta_k = sum_(i,m) w_kim y_im, with threshold delta_k and signed
+direction. Coefficients, units, claim families, target groups and thresholds
+defined without test outcomes. For changes use endpoint pairs as a unit;
+account for all requested annotation costs. Claim portfolio K fixed before
+acquisition. No adaptive claim selection after seeing references.
+
+Verification actions reveal area, count or both for a particular plant/unit.
+Joint reveal allowed only when both references actually exist and defined
+measurement semantics match. Costs integer positive, fixed before testing;
+hypothetical units (e.g. 2,1,3) not measured labour. Include discounted joint
+and additive cost sensitivity specified prospectively. Every action is
+charged once, deduplicate observations; all methods share the same menu.
+No annotations fabricated; use a private simulated oracle returning requested
+cells only, all test references unavailable to policy and fit paths.
+
+Candidate difference to test, not assert: combine a development-trained
+joint residual model, portfolio-conditioned lookahead utility, and a
+protected fixed-budget audit. The proposed policy estimates the incremental
+value of the same verification for several claims and the unobserved
+measurement on the same unit; under shift, hedges against unreliable
+residual transfer. The competing goal-driven and multiparameter design
+methods must be given the same learned residual forecasts, action set,
+cost and claim portfolio. If the proposed policy collapses to them, narrow
+the hypothesis or remove novelty claim.
+
+## Algorithm v0.1
+
+1. Fix a development-only ensemble of joint residual predictors on observable
+   features (initially simple ridge mean, shrinkage covariance, group-bootstrap
+   ensembles; no neural model necessary until this demonstrates value).
+   Fit grouped by plant/source, not frame. Each ensemble member models
+   residuals y-f and their cross-measurement dependence; condition on pilot
+   observations using fixed conditional regression. A zero-covariance
+   version is an ablation. Fit preprocessing on development only. No
+   guarantee of transfer under shift; reserve audit does not rely on model
+   correctness for unbiasedness.
+2. Compile a portfolio into fixed coefficients w, direction and threshold,
+   with unknown/unidentifiable claims rejected/clarified separately. Structured
+   reference compiler first; natural-language compiler tested independently.
+3. Choose a fixed protected audit allocation before pilot selection
+   (per measurement and prespecified stratum, min two remaining observations
+   when possible, census when fewer; reserve enough budget for worst-case
+   audit costs). Infeasible budgets reported, not dropped selectively. No
+   adaptive stopping in v0.1. A budget fraction chosen on development, locked
+   for all matched-envelope variants; also compare standalone statistical
+   baselines allowed to use the entire budget optimally.
+4. On each pilot step, score feasible actions by common-random-number
+   simulated rollouts from each residual ensemble member. Simulate acquired
+   cells, condition forecasts for unobserved cells, and simulate the fixed
+   final audit and common verdict rule. Never consult actual unrevealed
+   references. For each model scenario s, estimate utility U_s(a): fraction
+   of correctly resolved simulated claims minus a fixed penalty for wrong
+   resolutions (insufficient gets zero). Use the same simulated worlds
+   for no-action and alternatives. Score min_s [U_s(a)-U_s(no action)] /
+   cost(a) initially, compare ensemble mean and conventional variance/VOI.
+   Use a fixed lookahead depth 1, then depth 2 only as prespecified
+   development candidate. Greedy may be suboptimal; no optimality claim.
+   Tie-break by stable IDs; terminate pilot when no affordable positive
+   action remains (report unused budget and offer identical option to
+   comparators). A joint action may reveal two cells; value is measured on
+   portfolio once, not by summing independent marginal rewards.
+5. After pilot is complete, freeze updated proxy g, all revealed pilot
+   cells A, and audit allocations. For each measurement/stratum h, sample
+   n_h uniformly without replacement from remaining R_h, independently
+   across strata and measurements conditional on pilot. Overlap is allowed;
+   charge actual separate action costs, no opportunistic audit discounts in
+   v0.1. Match audit rule in all pilot-policy comparisons. No audit outcome
+   used to fit g, choose n_h, revise claims or select further pilot actions.
+6. Final correction and verdicts only via common estimator, never LLM
+   confidence. No inference guarantee for unsupported targets or wrong
+   formalisation. Distinguish finite cohort inference from generalisation.
+
+## Exact conditional expectation
+
+For claim k define z_i = w_ki (y_i-g_i) on a measurement-specific
+stratum h (w absorbs contrast normalisation). Given the full pilot history,
+R_h has size M_h and the frozen g is fixed. Estimate:
+
+ theta_hat_k = sum_{cells in A} w_ki*y_i
+             + sum_h [ sum_{i in R_h} w_ki*g_i
+                        + (M_h/n_h)*sum_{i in S_h} z_i ].
+
+For nonempty R_h require 1 <= n_h <= M_h. Conditional expectation of
+each sample sum is n_h/M_h times its full residual sum; therefore
+E(theta_hat_k | pilot)=theta_k and unconditional unbiasedness follows.
+This is an elementary survey difference estimator, NOT claimed novelty.
+With independently drawn S_h, conditional variance is
+sum_h M_h^2*(1-n_h/M_h)*S^2_{z,h}/n_h. Replace S^2 with sample
+variance for n_h>=2; census term zero. For distinct claims sharing
+the same audit draw, covariance uses sample covariance of their weighted
+residuals. No independence claim for portfolio verdicts. Unbiasedness
+does not imply calibrated normal intervals, safety under optional stopping,
+or correct semantic interpretation.
+
+v0.1 reporting: exact point estimator and variance tests; development
+calibration of fixed-sample t/normal approximation and empirical coverage
+under heterogeneous residuals. Any finite-sample guarantee must instead
+use a justified bounded-residual design interval (e.g. conservative
+Hoeffding/union bound), with predeclared bounds from measurement definitions,
+not the observed test max. Pixel fraction is bounded [0,1]; count needs
+a defensible bound or clearly labelled approximation. Do not promise
+95% exact intervals from unbiasedness. Choose common interval and
+multiplicity rule on development before held-out access; if coverage
+fails, no confirmatory verdict claim. Threshold crossing:
+lower > delta => supported; upper < delta => contradicted; otherwise
+insufficient, with direction oriented by w. Equality is insufficient.
+Full-reference finite-cohort theta supplies truth; avoid causal language.
+
+## Falsification, competitors and cost
+
+Primary candidate: paired correct resolution fraction at a fixed budget,
+with prespecified false-resolution and coverage safety gates; secondary
+point-estimate RMSE, interval width, coverage, correct resolution/cost,
+and failure/abstention. +10pp resolution and >=25% cost reduction are
+stretch goals, not achieved or locked thresholds. Use group/source-aware
+analysis; repeats describe stochastic acquisition conditional on cohort,
+not independent plant or source replications. Power from development only.
+
+Required: uniform, stratified/Neyman, shared and per-target learned risk,
+active and robust active inference (published or transparently adapted),
+strong claim-conditioned variance optimisation, nominal Bayesian VOI,
+same robust rollout without cross-target conditioning, standalone
+multiple-target design, no-verification and full reference. Use same
+predictor/diagnostics and cost; compare standalone published inference
+on compatible estimands, with adaptations labelled. Agent and no-agent
+comparisons separately on natural-language claims. No SOTA claim without
+direct competitive evaluation. Test nearest competitors before expensive
+policy training. If no incremental benefit on development groups, do not
+scale a weak policy; refine on development with dated changes, preserve
+negative outcomes. Never tune against locked evaluation outcomes.
+ 
+## Immediate execution
+
+T01 source screen done, full-text nearest-work audit outstanding.
+T02 formal candidate and elementary estimator derivation done; independent
+statistical/method review and empirical development feasibility outstanding.
+T03 audit 255 nominal unused PhenoLeaf-TS sequence identities, training
+overlap, licence, available count/area definitions, and isolate references
+before new prediction outcomes. No test images processed here.
+T04 implement identical-interface strong conventional allocation first.
+T05 develop joint residual/rollout policy only on 95 previously exposed
+plants, grouped by source/genotype/tray as appropriate. Avoid treating
+189 frames as independent. Candidate can be rejected on development.
+T06 exact enumeration and synthetic coverage tests; no GPU needed for
+estimator correctness or basic allocation. GPU pilot only after approved
+prospective split and successful development gates. No paid calls, no
+new scientific execution authorization, no modification of existing
+trusted fixture or runtime pins.
+
+## Phase 2 exit requirements
+
+Source-level screen, formal candidate and comparator contract are
+documented. Full-text equivalence audit, development viability test,
+independent statistical critique, and supervisor scope acceptance remain.
+Phase 2 is not complete merely because this note exists.
