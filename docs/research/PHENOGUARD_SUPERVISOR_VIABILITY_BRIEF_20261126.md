@@ -460,3 +460,65 @@ parts or web-search features. Proposed reserve USD .07/trial; not an
 exact tokenizer/provider-price bound. External USD 8 non-resetting
 credential verification and independent reviewer/provider authorization
 still pending. No trusted pins or live trials.
+
+
+## 16. Qualification evidence and Case 3 LoRA compatibility update (29 November 2026)
+
+Researcher-reported current qualification regression run: 308 passed,
+88 deselected (including explicit exclusion of the historical exact
+environment test). Current package audit and pip check passed; historical
+exact environment reproduction remains unverified. Prospective packet v0.3
+SHA256 4ef2244dd1f5808b1f83c85d08c94539de863eb2e362a9e2f21637148f8a9f6f
+at source 8fb8e503e780995b56e8278e64d478b698a4cf56.
+Dedicated OpenRouter credential metadata reported limit USD 8, remaining
+USD 8, no reset, zero usage and zero completion calls at verification.
+This is point-in-time cap evidence, not authorization or verified account
+balance. Independent review workspace prepared. Trust pins remain unset;
+0/12 independent approvals and 0/108 registered live agent trials.
+Final release needs fresh source binding and approval; do not overwrite
+the prospective packet.
+
+External metadata-only reasoning audit: 11/12 strict decision agreement,
+8/9 unique request agreement, 7/7 executable capability selections.
+Q12 (missing training data) ABSTAIN versus frozen CLARIFY; preserve both
+the original label and audit disagreement. No independent image review
+or model performance established. The current benchmark is a contract
+qualification set, not evidence of advantage over deterministic routing.
+See PHENOGUARD_EXTERNAL_REASONING_AUDIT_20261129.md (bf9500b).
+External model identity and Stage B response outstanding.
+
+Case 3 LoRA compatibility: researcher-reported Slurm job 65439 completed
+0:0 on dart, RTX A4000, torch 2.4.1+cu121, 33s allocation elapsed,
+3.6378895305097103s model loading/inference. Adapter revision
+1b2f6bfd4ccb0f28bfe8757f8468161cfa7104be; currently pinned base
+facebook/dinov2-base revision f9e44c814b77203eaa57a6bdbbd535f21ede1415.
+Historical training-time base revision unknown. Seven labels recovered
+from adapter processor; classifier weight shape [7,1536], bias [7].
+Verified 50 saved adapter tensors after load, one base and one adapter
+load; predicted NPK_ (ID 4), softmax score 0.501172661781311 on the
+same official README montage used for the full-FT smoke. Not a labelled
+test example or evidence of accuracy. Initial classifier initialization
+warning precedes adapter load; no claim that randomly initialized head
+was used for final inference. Update-check warning means no absolute
+network-isolation claim, though no provider completions reported.
+Preparation SHA256
+8b6403e3bcd082d3daf1f319b69c5d20051c64c2b534cdeffffc7956f8285869;
+execution evidence SHA256
+71c04668073719fa0b738cfb6222ab8d5368cf3a346d7d9af5cf242cbfe49da3;
+result CSV SHA256
+5c2a186d26365286f9fbee08439866653f04e71c3aa7def2a0c74faf2bbb53fd;
+historical classification source SHA256
+79a57555d0c21ca820625679d2f35e24147cea348f8b012ea9c9db4a6eb44faf.
+Evidence path results/maf_gpu_case3_lora_pinned_official_sample_v0.1/gpu_execution_evidence.json.
+New script ddb410f, method freeze passed before submission. No frozen method
+changes or model-zoo additions. Local prepared dataset absent and cached
+authenticated Hugging Face metadata returned 404 for original dataset.
+Phase 5 historical training remains incomplete; seek original data/split
+and training-time base identity from collaborator or explicit supervisor
+scope decision. No further compatibility runs needed absent new evidence.
+
+Priority: separate prospective task-conditioned scientific validity study,
+with independently adjudicated scientific endpoints and strong information-
+matched conventional alternatives. No extra retrospective searches for
+positive results; no paid qualification until approved release. Existing
+qualification evidence must not be confused with new method efficacy.
