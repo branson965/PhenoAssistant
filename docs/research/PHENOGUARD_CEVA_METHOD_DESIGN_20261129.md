@@ -447,3 +447,45 @@ and both area/count results. No new held-out data or training overlap
 claims. Seek supervisor agreement on scope and independent protocol
 review in parallel. Submission remains mandatory; no guarantee of
 methodological advantage.
+
+
+## Longitudinal feasibility result and GPU evidence screen
+
+Researcher-reported job 65492 completed 0:0, pietro, 15 seconds, no stderr.
+Report SHA256 1e0a884935b0bfe7bf641b117e51cf1c12e889ec7748a6f5811d8f4e8bb2d28c.
+Early-late / all-interval normalized RMSE: raw .380001524/.369453477;
+frame ridge .334689726/.348582004; sequence ridge .431566307/.420125815;
+direct change .431566307/.420125815; joint level/change
+.468905631/.452691798. Joint is approximately 40.1% worse than best
+frame baseline for primary contrast. Direct and sequence linear models
+are numerically equivalent in this setting; do not count as independent
+corroboration. Frame calibration improves raw primary RMSE 11.9%.
+Joint contrast objective retired as tested; no claim that all temporal
+methods fail. No further loss weighting searches on these 63 plants.
+
+Distinct GPU evidence screen 0788d78: pinned original Mask2Former,
+63 exposed middle frames, five probes (identity, flip, rotation 90,
+brightness .85/1.15), seven shards of nine plants, 315 planned forwards,
+batch size one, threshold .8, no external provider. Identity count
+and union pixel area must replay historical outputs exactly or score
+blocked. All probe failures retained; no silent complete-case scoring.
+Grouped three-fold comparison of uncorrected identity, uniform TTA
+mean/median, identity-only ridge, generic union-IoU response ridge,
+measurement-specific response ridge, full probe feature ridge.
+Same observable base features, equal four added features for generic
+and target-specific learners, full features stronger comparator.
+Five passes versus one must be reported. No prospective data opened.
+This is a feasibility study of new information, not a novel algorithm.
+Plant TTA and certainty already studied by Gomes et al. CVPPA 2021
+(https://www.cs.usask.ca/faculty/stavness/cvppa2021/abstracts/Gomes_24.pdf);
+TTA uncertainty and downstream measurements Wang et al.
+(https://pmc.ncbi.nlm.nih.gov/articles/PMC6783308/); downstream-aware QC
+2026 (https://link.springer.com/article/10.1007/s10278-026-02156-y);
+decision-aware matched inference budgets
+(https://arxiv.org/abs/2610.21616). No novelty claim for TTA, consistency,
+or task-specific regression. If useful signal exists, investigate
+a distinct query-conditioned probe selection mechanism against
+equal-cost fixed, uniform and learned baselines. Do not select test
+probes after held-out outcomes. If no signal, stop this candidate too;
+supervisor method selection by 3 Dec rather than indefinite cycling.
+Independent approval, overlap and original agent gates remain open.
