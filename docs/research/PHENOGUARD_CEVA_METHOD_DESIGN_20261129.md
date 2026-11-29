@@ -489,3 +489,49 @@ equal-cost fixed, uniform and learned baselines. Do not select test
 probes after held-out outcomes. If no signal, stop this candidate too;
 supervisor method selection by 3 Dec rather than indefinite cycling.
 Independent approval, overlap and original agent gates remain open.
+
+
+## GPU probe outcome and one matched-pass selection gate
+
+Researcher-reported Slurm array 65494 and score job 65495 completed 0:0.
+Seven shards on dart, elapsed seconds 27,26,19,18,18,18,20 (146 summed
+allocated GPU-task seconds); score on pietro 12s. 315/315 successes,
+no identity measurement drift (score gate passed). Processor warned that
+id2label/label2id were ignored by image processor, not a terminal error.
+Score receipt SHA256 b8ac695c2417198bd61186e673b981cef6692d81db980aa3f7aad0d70c84ca9b.
+Report binds all seven shard hashes.
+
+| Method | Normalized RMSE | Area fraction MAE | Count MAE |
+| --- | ---: | ---: | ---: |
+| identity | .3328525494 | .001922610 | .714285714 |
+| identity ridge | .2796289336 | .001528424 | .665023093 |
+| TTA mean | .2710597503 | .001935858 | .653968254 |
+| TTA median | .2864113477 | .001942314 | .603174603 |
+| generic probe ridge | .2960905901 | .001645148 | .707652622 |
+| task-specific probe ridge | .2893082842 | .001588884 | .720953982 |
+| full probe ridge | .3240934282 | .001873044 | .788154430 |
+
+Mean TTA wins aggregate RMSE, approximately 18.6% lower than raw and
+3.1% lower than one-pass ridge, but spends five passes. Task-specific
+ridge beats generic ridge by about 2.3%, not identity ridge or mean TTA.
+Area MAE favors identity ridge; count MAE favors TTA median; MAE ranking
+does not imply RMSE ranking or a new method. No independent evidence.
+
+Next gate script 7aebe27: reuse cache only. One target per query, mandatory
+identity, exact pass budgets 1,2,3,5; primary development comparison at
+three passes (post hoc choice before this run). Enumerate subsets and
+mean/median/ridge aggregators. Three original outer genotype folds,
+inner leave-genotype-out OOF errors for fixed shared, fixed target,
+learned shared, and learned target action selection. Learned risks from
+identity-only features, identical risk model for both learned selectors.
+Uniform subset risk computed as expected loss, not averaged predictions
+across subsets. Compare fixed-target and learned-shared competitors,
+not just random subsets; report both targets and all folds. No claims of
+sequential adaptivity, actual latency match, biological independence or
+novelty. No GPU calls. A useful result requires a consistent advantage
+over strong same-budget methods and a meaningful tradeoff versus
+one-pass calibration. Stop if target conditioning provides no added
+value; no iterative search across this cohort for a favorable budget.
+Supervisor method-selection deadline remains 3 Dec; pursue independent
+review and data/checkpoint overlap in parallel. No held-out inference
+or live-agent release authorization.
