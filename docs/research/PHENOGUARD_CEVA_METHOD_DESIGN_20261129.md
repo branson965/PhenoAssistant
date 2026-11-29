@@ -396,3 +396,54 @@ If gains occur, assess per-fold/per-target/cost consistency and nearest
 adaptive design equivalence before approving a new protocol. Independent
 review, training overlap, interval utility and actual agent evaluations
 remain unresolved. Original qualification gates unchanged.
+
+
+## Bounded follow-up outcome and acquisition retirement (29 November 2026)
+
+Researcher-reported Slurm 65463 COMPLETED 0:0 on pietro, 28s elapsed,
+no stderr. Report SHA256
+5c400502d2966105e127cdc0622c32ed82997be99c485d44fac93b266334a087.
+5,760 planned policy evaluations completed (correlated repetitions on 63
+previously exposed plants, not independent specimens).
+
+| Policy | Budget 24 | Budget 36 | Budget 48 |
+| --- | ---: | ---: | ---: |
+| original audit-only | .0527115682 (v0.1; v0.2 line omitted by tail) | .0134580681 | .0077290698 |
+| group audit-only | .0527115682 | .0139299652 | .0075174665 |
+| audit-aware independent | .0549063094 | .0136797667 | .0076250433 |
+| nominal group transfer | .0545739971 | .0141476532 | .0077015870 |
+| adaptive group transfer | .0548134678 | .0141476532 | .0071207363 |
+
+Adaptive relative RMSE reduction vs best audit baseline: about -4.0%,
+-5.1%, +5.3% using the previous original baseline at 24; original
+v0.2 budget-24 replay not visible in supplied tail. Realized mean costs
+24,35,47 respectively for all displayed v0.2 methods. Adaptive pilot
+costs 4, .6667, 5.3333. Improvement at largest budget is below prior
+10% developmental ambition, at 47/63 full verification cost. Fold-wise
+consistency not established. Preserve all outcomes; no third acquisition
+redesign, no selection of only favorable budget, no SOTA claim.
+Retire tested CEVA v0.1/v0.2 acquisition mechanisms as primary IJCAI
+method candidates. Full utility rollout was never tested, so no general
+impossibility claim. Shared correction core and optimized audit remain
+usable controls. Original qualification gates unchanged.
+
+Next research direction must be a distinct scientific hypothesis rather
+than another pilot/audit parameter search. Candidate longitudinal
+measurement correction: use repeated observations to improve requested
+changes without target-cohort reference queries. Existing diagnostic
+reported 26/63 early-late pairs with individually acceptable endpoints
+but change error exceeding 10% of initial reference area; exploratory
+threshold and denominator effects, not independent evidence. Existing
+longitudinal image comparison and regression calibration are direct
+competitors (https://proceedings.mlr.press/v227/kim24a.html,
+https://www.nature.com/articles/s41746-020-0255-1,
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11735970/). Paired-error analysis
+itself is already described (https://www.frontiersin.org/journals/imaging/articles/10.3389/fimag.2026.1976334/full).
+Do not claim novelty for temporal features, smoothing, or direct change
+regression alone. Before expanding this candidate, check development
+feasibility against raw differences, endpoint residual calibration,
+and direct pair regression, with equal input features, group splits,
+and both area/count results. No new held-out data or training overlap
+claims. Seek supervisor agreement on scope and independent protocol
+review in parallel. Submission remains mandatory; no guarantee of
+methodological advantage.
