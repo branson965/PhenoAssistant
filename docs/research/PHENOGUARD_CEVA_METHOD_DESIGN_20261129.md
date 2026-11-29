@@ -239,3 +239,61 @@ truth [.34,5]; exact enumeration mean [.34,5] (floating errors
 does not evaluate variance estimation (one draw per stratum), confidence
 coverage, policy superiority or real scientific data. Full synthetic
 coverage tests remain T06.
+
+
+## Development execution update: statistical checks and allocation screen
+
+Researcher-reported metadata eligibility receipt SHA256
+1fcba6d87a6363292376288744a1cd90cecc11a3839bb28e472424c029d8f46c.
+318 plant sequences, 63 development, 2 additionally exposed during source
+inspection, 253 candidate unexposed groups across 21 genotypes, no size/CRC
+duplicate suspects relative to excluded groups. These are candidate groups,
+not an approved test split or evidence of checkpoint training independence.
+
+Synthetic core receipt SHA256
+5443347df5a1ad23431e7c24ece1f1a44d2aa52e982358907561b9df49e0c35a;
+script SHA256 dfa74035f91a4da68a839f814e453cf82cd0b668af4fc4fc90d624ee05182d6c.
+324 exact combinations, maximum absolute bias 5.551115123125783e-16,
+maximum covariance discrepancy 6.938893903907228e-18, four fail-closed
+checks passed. 18,000 Monte Carlo repetitions, 2,000 per scenario/budget.
+Bounded simultaneous empirical coverage 1.0 in all nine configurations,
+but mean widths extremely conservative (area contrast width 1.7333,
+1.4, .8667 as audit per pool 3,8,16 increases). Worst marginal normal
+coverage per budget: ordinary .874,.9255,.94; group bias .8745,.922,.938;
+rare outliers .751,.815,.8695. Normal intervals cannot substantiate a
+95% coverage claim. Preserve both failures; no test data tuning.
+
+Candidate established replacements to investigate before a claim-resolution
+campaign: Waudby-Smith and Ramdas, Confidence sequences for sampling without
+replacement, NeurIPS 2020 (https://arxiv.org/abs/2006.04347); Estimating
+means of bounded random variables by betting, JRSS B 2024
+(https://doi.org/10.1093/jrsssb/qkad009); Shekhar and Ramdas, Tighter
+Confidence Intervals under Without Replacement Sampling via Empirical Rate
+Functions, 2026 preprint (https://arxiv.org/abs/2603.14423).
+These are existing techniques, not novelty. Applying to fixed weighted
+residuals requires valid predeclared range, proper stratified combination
+and multiplicity, and development-only usefulness checks. No guarantee
+that they yield useful intervals at our small budgets. Pro-Active Inference
+(https://arxiv.org/abs/2610.34681) remains a close acquisition competitor.
+
+Development variance-surrogate screen script committed 849f06f; Slurm
+65460 submitted, pending at reported snapshot. Three seven-genotype folds,
+21 plants per test fold, one middle frame per plant, six policies, three
+budget ceilings 24/36/48 hypothetical units, 128 repeats; 6912 planned
+evaluations. Full separate-measurement verification costs 63 units per fold,
+so ceilings are approximately 38%,57%,76%, not low-budget evidence.
+All policies use common correction; compare realized costs, fold/target
+errors and common audit draws. Repeats are not independent biological
+replications. Claim variance independent policy disables covariance in
+acquisition scoring only; proxy conditioning is common across pilots.
+The robust minimum-improvement surrogate can collapse to the independent
+policy when its zero-correlation member is limiting. Do not attribute a
+win to robustness without distinguishing action schedules; no shift
+robustness test here. No result observed; no post-submission change to
+script or frozen evaluation. This is a variance feasibility screen, not
+the full CEVA rollout or a faithful published active-inference benchmark.
+Do not launch held-out predictions or further variant searches simply to
+obtain a positive result. Await terminal report before deciding next
+development experiment. Original freeze verified 22 files, aggregate
+25a6865458f29d5a91000de0cbca3dea8c1773cca8701af5f50f155205a6a294.
+Independent review and all registered live-agent approvals remain open.
