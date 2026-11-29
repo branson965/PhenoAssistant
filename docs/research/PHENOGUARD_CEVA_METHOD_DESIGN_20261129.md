@@ -202,3 +202,40 @@ Source-level screen, formal candidate and comparator contract are
 documented. Full-text equivalence audit, development viability test,
 independent statistical critique, and supervisor scope acceptance remain.
 Phase 2 is not complete merely because this note exists.
+
+## Follow-up closer reading and mathematical sanity check
+
+AM-PPI v1 sections 3 and 5 target a scalar population mean, optimise
+predictor routing and gold-label sampling under an expected query budget,
+and minimise variance. CEVA instead proposes fixed finite-cohort contrast
+portfolios and heterogeneous partial reference actions with exact
+pathwise costs. This difference identifies a testable scope, not a proof
+of novelty. https://arxiv.org/html/2605.08429v1
+
+GoBOED v1 sections 2.2/3.1 directly minimise expected robust downstream
+decision cost, instantiated in single-step nonadaptive design with convex
+decision layer. CEVA's sequential pilot, discrete joint reference actions
+and protected design-based audit are candidate distinctions; its robust
+claim utility is not independently novel. Include decision-aware rollout
+comparator with same posterior/action menu. https://arxiv.org/html/2605.26093v1
+
+Pro-Active Inference October 2026 abstract already describes without-
+replacement label selection, online prediction updates, finite-sample
+unbiasedness and asymptotic inference. Full-text HTML retrieval unavailable
+in this screening session; do not claim full-text equivalence audit complete.
+A compatible PAI comparison is necessary (separate target adaptations
+explicit). https://arxiv.org/abs/2610.34681
+
+Executed a tiny synthetic exact enumeration locally (not Plato): six
+plants, two strata of three, two targets. y = [[.20,3],[.35,5],[.28,4],
+[.64,9],[.51,8],[.70,10]]; f = [[.18,4],[.30,4],[.34,4],[.70,7],
+[.58,8],[.61,9]]. Pilot observes plant 0 count, chooses area plant 1
+if count residual negative else plant 2; adjusts proxies by .02 and .5
+times observed count residual for area and count respectively. One
+uniform draw from each measurement/stratum remaining pool, all 36
+possible combinations enumerated. Finite-cohort group difference
+truth [.34,5]; exact enumeration mean [.34,5] (floating errors
+3.33e-16 and 8.88e-16). This checks one conditional pilot history only;
+does not evaluate variance estimation (one draw per stratum), confidence
+coverage, policy superiority or real scientific data. Full synthetic
+coverage tests remain T06.
