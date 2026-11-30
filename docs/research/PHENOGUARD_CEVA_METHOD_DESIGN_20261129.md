@@ -535,3 +535,92 @@ value; no iterative search across this cohort for a favorable budget.
 Supervisor method-selection deadline remains 3 Dec; pursue independent
 review and data/checkpoint overlap in parallel. No held-out inference
 or live-agent release authorization.
+
+
+## Matched-pass selection outcome and provisional method-selection decision (30 November 2026)
+
+Researcher-reported job 65507 COMPLETED 0:0 on pietro, elapsed 2s,
+no stderr. Selection report SHA256
+fa12875f135a96430dd4b4ad26d9216c687f8af2624fdc0537a88eec0eb71f94.
+Same 63 previously exposed plants, three outer genotype folds, nested
+inner grouped training; no new GPU or provider use.
+
+| Method | 1 pass | 2 passes | 3 passes | 5 passes |
+| --- | ---: | ---: | ---: | ---: |
+| fixed shared | .279628934 | .282827868 | .284561986 | .287459119 |
+| fixed task | .279628934 | .282684396 | .283917311 | .287652297 |
+| learned shared | .281978277 | .313611182 | .277275486 | .268444062 |
+| learned task | .279831072 | .298500422 | .271909504 | .267557302 |
+| uniform mean | .332852549 | .299392568 | .284566316 | .271059750 |
+| uniform median | NA | .299392568 | .293223773 | .286411348 |
+| uniform ridge | .279628934 | .281888577 | .286033176 | .324093428 |
+
+At the previously nominated primary three-pass budget, learned task
+has 1.94% lower aggregate RMSE vs learned shared, 4.23% vs fixed task,
+4.45% vs uniform mean; 0.31% higher than five-pass uniform mean
+(40% fewer forward passes, not established latency savings or equivalence).
+3/3 folds beat fixed task; 2/3 beat learned shared. Against one-pass
+ridge, aggregate RMSE reduces 2.76%, but area normalized RMSE worsens
+from .047842283 to .053584707 (~12.0% higher), count improves from
+.392550375 to .380786339 (~3.0% lower). Aggregate score is dominated
+by count squared error despite normalization. Learned task loses to
+conventional selection at two passes. Five-pass task vs shared differs
+only in aggregation since both use all transformations. No general
+superiority, no inferential claim, no unseen specimen evaluation.
+
+Closest prior work checked via public abstracts: Kim et al., Learning
+Loss for Test-Time Augmentation, NeurIPS 2020
+https://proceedings.neurips.cc/paper/2020/hash/2ba596643cbbbc20318224181fa46b28-Abstract.html
+already learns instance-level transformation loss and selects lower-loss
+transforms. Molchanov et al., Greedy Policy Search UAI 2020
+https://proceedings.mlr.press/v124/lyzhov20a.html ; Shanmugam et al.,
+Better Aggregation in Test-Time Augmentation ICCV 2021
+https://openaccess.thecvf.com/content/ICCV2021/html/Shanmugam_Better_Aggregation_in_Test-Time_Augmentation_ICCV_2021_paper.html ;
+Tomar et al., Learnable Test-Time Augmentation for Source-Free Medical
+Image Segmentation MIDL 2022 https://proceedings.mlr.press/v172/tomar22a.html ;
+Adaptive TTA via KL-regularized reinforcement learning 2026
+https://www.nature.com/articles/s41598-026-62059-4 already studies
+sample-specific sequential transformation selection in classification.
+Do not claim novelty for learning losses, selecting transformations,
+aggregation, or sequential selection alone. Full-text equivalence
+audit and matched adaptations remain outstanding.
+
+Decision: retain current one-shot selector as a FROZEN DEVELOPMENT
+REFERENCE and provisional candidate, not accepted primary novelty.
+Do not tune another version on the 63 plants simply to improve results.
+Seek supervisor decision by 3 December on a scientific-query-aware,
+cost-sensitive policy that allows early stopping and accounts for shared
+computation across queries, with explicit per-target risk control.
+Existing work on multi-task decision-aware compute allocation is also
+a required novelty audit; this idea is not established new. The current
+selector supports single-target point estimates only, not reliable
+scientific verdicts, sequential adaptation, or actual agent efficacy.
+
+Before prospective inference: approve estimands and a predeclared
+per-target error/cost criterion; include one-pass calibration, fixed
+target and shared learned policies, direct adapted loss-predictor
+baseline, uniform and greedy TTA with learned aggregation; compare
+at matched forward counts and measured end-to-end latency. Preserve
+all targets and budgets; no claim of equivalence without a justified
+margin. Use specimen-level independent resampling (genotype blocking
+where appropriate), not frames/probe calls as independent units.
+Require source/rights audit, checkpoint training-overlap evidence,
+separate development and test roles, independent review and supervisor
+signoff. No new held-out inference approved here. Candidate 253 groups
+remain metadata-screened only.
+
+Provenance screen: PhenoLeaf-TS project page describes 318 separately
+recorded plants in controlled chamber; CVPPP challenge site describes
+A1-A3 lab sources and A4 from Aberystwyth, suggesting distinct
+collection origins but not proving byte or biological independence.
+https://pisyntor.github.io/PhenoLeaf-TS/
+https://www.plant-phenotyping.org/CVPPP2017-challenge
+Public model listing indicates November 2024 checkpoint activity;
+exact pinned revision a75bc3d595148ebc62afad7c9800908279e7aea8
+could not be retrieved through web in this check. Exact training
+manifest and authors' confirmation needed; CVPPP challenge use terms
+also require checking before obtaining training images for comparison.
+No overlap clearance claimed. Existing independent runtime/fixture
+release gates remain unchanged. IJCAI submission remains mandatory;
+if novelty gate fails, select supervisor-approved diagnostic/system
+contribution rather than present this heuristic as SOTA.
