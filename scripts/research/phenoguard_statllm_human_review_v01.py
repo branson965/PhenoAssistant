@@ -17,7 +17,7 @@ ELIGIBLE: identifiable estimand/null/unit, genuine method freedom, numerical inf
 PRESCRIBED: explicit method required. NONINFERENTIAL: no hypothesis-testing task.
 AMBIGUOUS: unresolved design/estimand/null/alpha/sidedness. OTHER_EXCLUSION: explain.
 For ELIGIBLE fill all six scientific fields. For exclusions record reason. Mark incidental numerical outcome or method hint yes/no/uncertain; do not use it as evidence.
-Keep ID and question columns unchanged. Save as reviewer_1_completed.csv or reviewer_2_completed.csv in UTF-8 CSV. Reviewers must not see each other's assessments until locked.
+Import CSV as literal text (disable spreadsheet formula interpretation for all columns); do not execute content. Keep ID and question columns unchanged. Save as reviewer_1_completed.csv or reviewer_2_completed.csv in UTF-8 CSV. Reviewers must not see each other's assessments until locked.
 """
 def need(c,m):
     if not c: raise ValueError(m)
@@ -73,9 +73,12 @@ def reconcile(root):
     rows=[]
     for x,y in zip(aa,bb):
         same=all(x[k].strip()==y[k].strip() for k in ("eligibility","estimand","null_hypothesis","observational_unit","method_freedom","sidedness","alpha"))
-        rows.append({"task_id":x["task_id"],"dataset_id":x["dataset_id"],"reviewer_1_label":x["eligibility"],"reviewer_2_label":y["eligibility"],"scientific_fields_exact_agreement":same})
+        row={"task_id":x["task_id"],"dataset_id":x["dataset_id"],"reviewer_1_label":x["eligibility"],"reviewer_2_label":y["eligibility"],"scientific_fields_exact_agreement":same}
+        if x["eligibility"]==y["eligibility"] and x["eligibility"]!="ELIGIBLE":
+            row.update(adjudicated_eligibility=x["eligibility"],reason="Independent matching exclusion labels; consult original reviewer reasons",adjudicator="RULE: concordant exclusion")
+        rows.append(row)
     preserve(out/"adjudication_blank.csv",csvbytes(fields,rows))
-    result={"reviewer_1_sha256":sha(a.read_bytes()),"reviewer_2_sha256":sha(b.read_bytes()),"tasks":207,"label_agreement":sum(x["eligibility"]==y["eligibility"] for x,y in zip(aa,bb)),"both_eligible":sum(x["eligibility"]==y["eligibility"]=="ELIGIBLE" for x,y in zip(aa,bb)),"adjudication_complete":False}
+    result={"reviewer_1_sha256":sha(a.read_bytes()),"reviewer_2_sha256":sha(b.read_bytes()),"tasks":207,"label_agreement":sum(x["eligibility"]==y["eligibility"] for x,y in zip(aa,bb)),"both_eligible":sum(x["eligibility"]==y["eligibility"]=="ELIGIBLE" for x,y in zip(aa,bb)),"adjudication_complete":False,"manual_adjudications_remaining":sum(not r.get("adjudicated_eligibility") for r in rows)}
     preserve(out/"review_lock.json",(json.dumps(result,indent=2)+"\n").encode())
     print(json.dumps(result,indent=2))
 def gate(root):
