@@ -14,9 +14,7 @@ THRESHOLDS=(0,.001,.002,.005,.01,.015,.02,.025,.03,.04,.05)
 FILES={
 "originals.csv":("data/agent_runs/power_luna_login/originals.csv","584052cfd6aa44252ad08ea78fe1ed62bd7dad32",16625),
 "sessions.jsonl.gz":("data/agent_runs/power_luna_login/sessions.jsonl.gz","351fa3369bf66a8ced07e8ed6f324819f10e141b",21384012),
-"program_draws.csv.gz":("data/intermediate/04_power/program_draws.csv.gz","952aa48fc259fb1f6252bf8ecfaa7bad9092bcb5",19208076)}
-# Full hash is verified by the manifest from the pinned source tree.
-FILES["program_draws.csv.gz"]=("data/intermediate/04_power/program_draws.csv.gz","952aa48fc259fb1f6252bf8ecfaa7bad9092bcb5",19208076)
+"program_draws.csv.gz":("data/intermediate/04_power/program_draws.csv.gz","952aa48fc259fb1f6252bf8efcaa7bad9092bcb5",19208076)}
 def need(c,m):
     if not c:raise RuntimeError(m)
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
