@@ -1,0 +1,27 @@
+# Same-model result and contribution decision
+2026-12-03. Internal AI-assisted research notes, not submission prose.
+
+## Sprint 47: completed
+Receipt data/_staging/phenoguard_same_model_synthesis_v0.1/receipt.json, SHA256 6dc31eee16a727e57ad6b0bd9b3b502c5ac8b98feabe07be3ea817f2b506225f. Script f971b84ae31327b5ad8b3b19be5c078a50d29fe6945e5d706ddd7550ae37b028, commit 67e6e72f35fa3818b9b8a5b35f1ab6d19de1b9f6. No new gate, models, policy variants, image, annotation or protected payload reads. 55 development plants, 856 plant-days, four artificial thresholds, cost .025. Frozen Sprint 44 CNN predictions and kernel terminal policies.
+
+Plant-equal fixed/all MSE 3.0196435971544298 / 2.879337511335092, difference -.14030608581933768, relative reduction .04646445227892304. MAE 1.362362796127272 / 1.3262841420843663. Terminal loss .10268483957250492 / .10321290347021239, difference .0005280638977074731. Total loss .10268483957250492 / .20321290347021237. Sequential .11975924300616905. Day-equal MSE 2.9131421257291423 / 2.7480451814474227, relative reduction .056673151242285114; terminal .09849591121495327 / .09864193925233646. Both descriptive sign indicators true. No significance claim.
+
+Conditional stratified plant resampling percentile ranges, not formal CIs: MSE difference [-.5071534555821001,.18966309463132044]; terminal difference [-.0067281276091557445,.00770548698448425]; all-view total difference [.0932718723908443,.1077054869844843]; sequential total difference [.011603538816907025,.023181495717311273]. MSE improves in two of five folds, worsens in three. Terminal improves in three, worsens in two. Among 31 plants with MSE improvement, terminal improves 17, ties 6, worsens 8. Of 24 plants with worse MSE, terminal improves 5, ties 7, worsens 12. Sequential better/tie/worse 7/3/45. All-view total better/worse 1/54. The strongest conclusion is failure of these specific tested policies at the registered costs, not intrinsic futility of additional evidence. Free additional information cannot increase population-optimal Bayes risk if the decision-maker may ignore it. Do not conflate fitted-rule loss with Bayes risk.
+
+## Original source and external validity
+Miao et al. 2021, DOI 10.1002/ppj2.20022, https://acsess.onlinelibrary.wiley.com/doi/10.1002/ppj2.20022 . Source reports 923 maize plants (342 genotypes), 343 sorghum plants (295 genotypes), acquisition at a common facility and sorghum direct annotation at 108 degrees. Original work includes held-out genotype evaluation. Our split is plant-disjoint, not certified genotype-disjoint. No claim of unseen-genotype transfer. Extant leaves may senesce, so published count is not automatically cumulative emergence or phyllochron. Original paper already discusses developmental leaf appearance rate, occlusion and cross-crop transfer. Do not infer causal treatment effects from filenames. Zhou et al. 2021, DOI 10.1093/plcell/koab134, systematic genotype-associated measurement error; Wang et al. 2020 DOI 10.1073/pnas.2001238117 and Design-Based Inference with AI Predictions arXiv:2611.39336, existing correction methods. These threats exclude a generic novelty claim about measurement bias and scientific conclusions.
+
+## Decision
+Close the same-model comparison; no further analysis of this closed cohort to rescue the result. Prior decision gate remains failed. Do not access the remaining 253 protected PhenoLeaf-TS plants or unexposed maize/sorghum outcomes for idea discovery. No additional Plato jobs authorised.
+
+The author’s supplied Research Identity and Rigor Commitments place validated measurement and rigorous failure diagnosis ahead of framing. Distinguish PhenoGuard from the separate AgShift-Eval, AgAbstain and AgDecide portfolio concepts; no automatic merger or relabelling.
+
+## Author contribution contract (unfilled, for independent author judgment)
+1. State the exact phenomenon the paper will demonstrate or explain, in the author's own words. Include a counterexample that would refute it. No general statement that prediction and decision objectives differ.
+2. Name the operational scientific quantity, unit, reference, and actual use. Distinguish extant count, emergence rate and biological treatment effect. State if the target is a published-label proxy.
+3. Identify the single closest established result and explain precisely what new capability or empirical observation is absent there. Verify citations and actual claims.
+4. State what fresh data or independent design could distinguish the proposed claim from conventional methods. Specify grouping (genotype if claiming genotype transfer), label provenance, exposure controls and required approval. No assumption of existing independent custodian.
+5. State a minimal decisive experiment, strong comparator, primary estimand, effect threshold and failure/stop condition before seeing outcomes. If no defensible novel question and valid evaluation can be stated, do not release another campaign.
+6. Decide whether the venue permits the nature and extent of AI assistance; author owns scientific judgments and authorship.
+
+Current status: main-track no-go on present evidence; 46.50% historical progress estimate, not acceptance probability. Original native-agent qualification 0/108 and independent confirmation absent. The immediate human-owned milestone is a defensible contribution contract, not another variant or repeated audit. No automatic venue change.
