@@ -53,7 +53,14 @@ def panels():
     return {"protocol":PROTOCOL,"numpy":np.__version__,"panels":out}
 def load_lock(root,digest):
     b=(root/"feedback_panels.json").read_bytes();need(sha(b)==digest,"panel digest")
-    o=json.loads(b);need(o["protocol"]==PROTOCOL and len(o["panels"])==24,"panel inventory");return o
+    o=json.loads(b);need(o["protocol"]==PROTOCOL and len(o["panels"])==24,"panel inventory")
+    frozen={}
+    for p in o["prompts"]:
+        k=(p["regime"],p["panel"],p["arm"],p["order"])
+        need(k not in frozen and sha(p["text"].encode())==p["sha256"],"prompt digest");frozen[k]=p["text"]
+    expected={(r["regime"],r["panel"],arm,order) for r,arm,order in cases(o)}
+    need(len(frozen)==144 and set(frozen)==expected,"prompt coverage")
+    return o,frozen
 def cases(o):
     for row in o["panels"]:
         for arm in ARMS:
@@ -85,28 +92,23 @@ def preflight(key):
 def inference(root,digest,key,approved):
     need(approved,"explicit synthetic-model opt-in required")
     dest=root/(key+".receipt.json");need(not dest.exists(),"preserve receipt")
-    o=load_lock(root,digest)
+    o,frozen=load_lock(root,digest)
     os.environ["HF_HUB_OFFLINE"]="1";os.environ["TRANSFORMERS_OFFLINE"]="1";os.environ["HF_HUB_DISABLE_TELEMETRY"]="1"
     import torch,transformers
     need(os.environ.get("SLURM_JOB_ID") and torch.cuda.is_available() and torch.cuda.is_bf16_supported(),"bf16 SLURM GPU required")
     snap,meta=preflight(key)
     proc=transformers.AutoProcessor.from_pretrained(str(snap),local_files_only=True,trust_remote_code=False)
-    tok=proc.tokenizer;ids=[]
-    for letter in ("A","B"):
-        x=tok.encode(letter,add_special_tokens=False)
-        need(len(x)==1 and tok.decode(x).strip()==letter and x[0] not in tok.all_special_ids,"single token letter")
-        ids.append(x[0])
-    need(ids[0]!=ids[1],"distinct letters")
+    ids=letter_ids(proc)
     model=getattr(transformers,meta["model_class"]).from_pretrained(str(snap),local_files_only=True,trust_remote_code=False,torch_dtype=torch.bfloat16,device_map={"":0},use_safetensors=True).eval()
     records=[]
     for row,arm,order in cases(o):
-        p=prompt(row,arm,order)
+        p=frozen[row["regime"],row["panel"],arm,order]
         rec={"regime":row["regime"],"panel":row["panel"],"arm":arm,"order":order,"prompt_sha256":sha(p.encode()),"status":"error","action":None,"token":None}
         try:
             msgs=[{"role":"user","content":[{"type":"text","text":p}]}]
             inp=proc.apply_chat_template(msgs,add_generation_prompt=True,tokenize=True,return_dict=True,return_tensors="pt").to(model.device)
             with torch.inference_mode():
-                gen=model.generate(**inp,max_new_tokens=1,do_sample=False,prefix_allowed_tokens_fn=lambda batch,input_ids:ids)
+                gen=model.generate(**inp,max_new_tokens=1,do_sample=False,num_beams=1,num_return_sequences=1,forced_bos_token_id=None,forced_eos_token_id=None,min_new_tokens=0,prefix_allowed_tokens_fn=lambda batch,input_ids:ids)
             out=gen[0,inp["input_ids"].shape[1]:].tolist()
             need(len(out)==1 and out[0] in ids,"invalid restricted token")
             rec["token"]=out[0];rec["action"]=METHODS[ids.index(out[0])^order];rec["status"]="valid"
@@ -117,13 +119,23 @@ def inference(root,digest,key,approved):
     need(len(records)==144,"terminal count")
     out={"protocol":PROTOCOL,"scope":"SYNTHETIC_FORCED_PRECOMMIT_CHOICE","runner_sha256":sha(Path(__file__).read_bytes()),"feedback_sha256":digest,"model_key":key,**meta,"gpu":torch.cuda.get_device_name(0),"job_id":os.environ["SLURM_JOB_ID"],"token_ids":ids,"terminal_count":len(records),"records":records,"provider_calls":0,"protected_inputs":0}
     b=encode(out);preserve(dest,b);print(key+"_RECEIPT_SHA256="+sha(b))
+def letter_ids(proc):
+    tok=proc.tokenizer;ids=[]
+    for letter in ("A","B"):
+        x=tok.encode(letter,add_special_tokens=False)
+        need(len(x)==1 and tok.decode(x).strip()==letter and x[0] not in tok.all_special_ids,"single token letter")
+        ids.append(x[0])
+    need(ids[0]!=ids[1],"distinct letters")
+    return ids
 def audit(root,digest):
-    o=load_lock(root,digest)
+    o,frozen=load_lock(root,digest)
+    need(all(frozen[r["regime"],r["panel"],arm,order]==prompt(r,arm,order) for r,arm,order in cases(o)),"frozen prompt parity")
     receipts={};mapping={}
     for key in MODELS:
         b=(root/(key+".receipt.json")).read_bytes();a=json.loads(b)
         need(a["protocol"]==PROTOCOL and a["feedback_sha256"]==digest and a["runner_sha256"]==sha(Path(__file__).read_bytes()) and a["model_key"]==key and a["revision"]==MODELS[key][2] and a["terminal_count"]==144,"receipt metadata")
-        expected={(r["regime"],r["panel"],arm,order):sha(prompt(r,arm,order).encode()) for r,arm,order in cases(o)}
+        expected={k:sha(p.encode()) for k,p in frozen.items()}
+        need(a["scope"]=="SYNTHETIC_FORCED_PRECOMMIT_CHOICE" and a["provider_calls"]==a["protected_inputs"]==0 and len(a["token_ids"])==len(set(a["token_ids"]))==2 and len(a["records"])==144,"receipt contract")
         records={}
         for r in a["records"]:
             k=(r["regime"],r["panel"],r["arm"],r["order"])
@@ -168,10 +180,24 @@ def audit(root,digest):
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("prepare","preflight","infer","audit"));p.add_argument("--out",type=Path,required=True);p.add_argument("--model",choices=MODELS);p.add_argument("--feedback-sha");p.add_argument("--approve-synthetic-model-choice",action="store_true");a=p.parse_args()
     if a.mode=="prepare":
-        a.out.mkdir(parents=True,exist_ok=True);o=panels();b=encode(o);preserve(a.out/"feedback_panels.json",b);print("FEEDBACK_SHA256="+sha(b))
+        a.out.mkdir(parents=True,exist_ok=True);o=panels()
+        o["prompts"]=[]
+        for row,arm,order in cases(o):
+            text=prompt(row,arm,order);o["prompts"].append({"regime":row["regime"],"panel":row["panel"],"arm":arm,"order":order,"text":text,"sha256":sha(text.encode())})
+        b=encode(o);preserve(a.out/"feedback_panels.json",b);load_lock(a.out,sha(b));print("FEEDBACK_SHA256="+sha(b))
         print("PANELS=24 PROMPTS_PER_MODEL=144")
     elif a.mode=="preflight":
-        need(a.model,"model required");print(json.dumps(preflight(a.model)[1],indent=2))
+        need(a.model and a.feedback_sha,"model and feedback hash required")
+        os.environ["HF_HUB_OFFLINE"]="1";os.environ["TRANSFORMERS_OFFLINE"]="1";os.environ["HF_HUB_DISABLE_TELEMETRY"]="1"
+        import transformers
+        snap,meta=preflight(a.model)
+        proc=transformers.AutoProcessor.from_pretrained(str(snap),local_files_only=True,trust_remote_code=False)
+        ids=letter_ids(proc);_,frozen=load_lock(a.out,a.feedback_sha)
+        lengths=[]
+        for text in frozen.values():
+            inp=proc.apply_chat_template([{"role":"user","content":[{"type":"text","text":text}]}],add_generation_prompt=True,tokenize=True,return_dict=True,return_tensors="pt")
+            lengths.append(int(inp["input_ids"].shape[1]))
+        print(json.dumps({**meta,"token_ids":ids,"tokenized_prompts":len(lengths),"min_tokens":min(lengths),"max_tokens":max(lengths)},indent=2))
     elif a.mode=="infer":
         need(a.model and a.feedback_sha,"model and feedback hash required");inference(a.out,a.feedback_sha,a.model,a.approve_synthetic_model_choice)
     else:
