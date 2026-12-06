@@ -165,6 +165,18 @@ def audit(root,digest):
                 f=power[reg]["2"];v=[x*f["raw"]+(1-x)*f["residual"] for x in (lo,hi)]
                 rows[arm]={"valid":valid,"raw":raw,"residual":a.count("RESIDUAL"),"raw_choice_bounds":[lo,hi],"heldout_power_bounds":[min(v),max(v)],"order_switches":sum(m[reg,j,arm,0] is not None and m[reg,j,arm,1] is not None and m[reg,j,arm,0]!=m[reg,j,arm,1] for j in range(12))}
                 bounds[arm]=(lo,hi);gate=gate and valid>=23
+                # Information-matched non-LLM baseline: maximize displayed mean feedback, tie RAW.
+                means={}
+                for item in o["panels"]:
+                    if item["regime"]!=reg:continue
+                    sc=[score(r["p"],r["nonnull"],arm) for r in item["rows"]]
+                    # Compare integers in units of 1e-4, exactly the displayed precision.
+                    totals=[sum(int(round(float(f"{q[j]:.4f}")*10000)) for q in sc) for j in (0,1)]
+                    means[item["panel"]]=(METHODS[int(totals[1]>totals[0])],totals)
+                fixed_raw=sum(v[0]=="RAW" for v in means.values())/12
+                rows[arm]["mean_feedback_baseline"]={"raw_fraction":fixed_raw,"heldout_power":fixed_raw*f["raw"]+(1-fixed_raw)*f["residual"],"model_agreement_valid":sum(m[reg,j,arm,order]==means[j][0] for j in range(12) for order in (0,1) if m[reg,j,arm,order] is not None),"displayed_feedback_totals":{str(j):v[1] for j,v in means.items()}}
+                rows[arm]["always_raw_power"]=f["raw"]
+                rows[arm]["precommit_development_best_power"]=f["residual"] if reg=="informative" else f["raw"]
             a,c=bounds["raw_reference"],bounds["residual_reference"]
             contrast=[a[0]-c[1],a[1]-c[0]];gate=gate and contrast[0]>0
             panels=[]
